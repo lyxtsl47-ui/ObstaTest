@@ -478,33 +478,6 @@ tr.highlight-row td {
   margin-top: 10px;
 }
 
-/* BibTeX */
-.bib-box {
-  position: relative;
-  background: #0f172a;
-  color: #e2e8f0;
-  border-radius: var(--radius);
-  padding: 20px 22px;
-  overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.84rem;
-  line-height: 1.55;
-}
-.copy-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  font-size: 0.8rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-.copy-btn:hover { background: rgba(255, 255, 255, 0.2); }
-
 /* Lightbox */
 .lightbox {
   display: none;

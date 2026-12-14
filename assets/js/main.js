@@ -48,20 +48,4 @@ document.addEventListener("DOMContentLoaded", () => {
   if (lightbox) {
     lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
   }
-
-  // 4. Copy BibTeX button
-  const copyBtn = document.getElementById("copy-bib");
-  const bibText = document.getElementById("bib-code");
-  if (copyBtn && bibText) {
-    copyBtn.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(bibText.textContent.trim());
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = "Copied!";
-        setTimeout(() => { copyBtn.textContent = prev; }, 1800);
-      } catch {
-        copyBtn.textContent = "Select & Copy";
-      }
-    });
-  }
 });
