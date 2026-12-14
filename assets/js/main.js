@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Video Gallery Category Filtering
   const filterBtns = document.querySelectorAll(".filter-btn");
-  const videoCards = document.querySelectorAll(".video-card");
+  const videoCards = document.querySelectorAll("#demos .video-card");
 
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {

@@ -170,6 +170,22 @@
         </div>
       </div>
 
+      <div class="two-col equal" style="margin-top: 24px;">
+        <div class="figure-box">
+          <img src="assets/images/fig_screening_stages.png" class="zoomable" alt="Stage-1 pre-texture geometry screening rejecting ground-plane artifacts and degenerate flat meshes before texturing." />
+          <div class="figure-cap">
+            <strong>Stage-1 Pre-Texture Geometry Screening.</strong> Automated filtering rejects ground-plane artifacts (C1-I03-A01) and degenerate flat meshes (C4-I01-A01) before texturing, accepting clean retried geometries.
+          </div>
+        </div>
+
+        <div class="figure-box">
+          <img src="assets/images/fig_collider_coacd.png" class="zoomable" alt="Comparison between coarse axis-aligned bounding box and 12-part CoACD convex colliders for sofa and shopping cart assets." />
+          <div class="figure-cap">
+            <strong>Coarse Bounding Box vs. CoACD Convex Colliders.</strong> 12-part convex decomposition tightly approximates complex sofa (C1-I02-A01) and wire-frame shopping cart (C5-I02-A01) geometry compared to coarse axis-aligned boxes.
+          </div>
+        </div>
+      </div>
+
       <div class="two-col" style="margin-top: 24px;">
         <div class="figure-box">
           <img src="assets/images/fig3_surface_gap.png" class="zoomable" alt="CARLA Town02 camera views and schematic comparison between center-based and surface-gap placement." />
@@ -180,18 +196,18 @@
 
         <div class="video-card" data-category="oracle">
           <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_depth_sync.png">
-              <source src="assets/videos/validation_depth_sync.mp4" type="video/mp4" />
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_validation_preflight_6part.png">
+              <source src="assets/videos/validation_preflight_6part.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
             <div class="tag-row">
               <span class="tag teal">Stage 2 Gate</span>
-              <span class="tag">Depth Sync</span>
+              <span class="tag">6-Part Pre-Flight</span>
             </div>
-            <h3>Pre-Flight Depth-Buffer Sync (<i>v</i><sub>depth</sub>)</h3>
+            <h3>6-Part Pre-Flight Validation Gate</h3>
             <p>
-              Verifies synchronous depth-frame registration prior to closed-loop testing.
+              Joint RGB, synced depth, LiDAR return density (<i>n</i><sub>t</sub> max 27), and scripted-stop clearance (min <i>d</i><sub>gap</sub> 12.36 m) verification prior to closed-loop testing.
             </p>
           </div>
         </div>
@@ -211,7 +227,7 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter CARLA Demo Videos">
-        <button class="filter-btn active" data-filter="all">All Scenarios (7)</button>
+        <button class="filter-btn active" data-filter="all">All Scenarios (8)</button>
         <button class="filter-btn" data-filter="furniture">Furniture &amp; Bulky</button>
         <button class="filter-btn" data-filter="open-low">Open-Frame &amp; Low-Profile</button>
         <button class="filter-btn" data-filter="oracle">Validation &amp; Depth</button>
@@ -329,6 +345,29 @@
             <p>Synchronous depth stream confirming clean surface registration.</p>
           </div>
         </article>
+
+        <article class="video-card" data-category="oracle">
+          <div class="video-wrap">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_validation_preflight_6part.png">
+              <source src="assets/videos/validation_preflight_6part.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="tag-row">
+              <span class="tag teal">6-Part Gate</span>
+              <span class="tag">Pre-Flight</span>
+            </div>
+            <h3>6-Part Pre-Flight Validation Evidence</h3>
+            <p>Synchronized RGB, depth, LiDAR return density, and scripted-stop trajectory check.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="figure-box" style="margin-top: 28px;">
+        <img src="assets/images/asset_gallery_representative.png" class="zoomable" alt="Representative integrated CARLA assets across seven hazard categories: reference photograph, normalized 3D render, and CARLA simulator frame." />
+        <div class="figure-cap">
+          <strong>Representative Integrated Assets (7 Categories).</strong> Click to zoom: 12 distinct ObstaTest obstacles showing input 2D photograph, normalized 3D render, and grounded CARLA simulator frame.
+        </div>
       </div>
     </div>
   </section>
