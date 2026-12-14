@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ObstaTest | Beyond the Asset Library for Closed-Loop ADS Testing</title>
-  <meta name="description" content="ObstaTest: Image-driven out-of-distribution 3D obstacle synthesis, surface-gap placement, pre-flight validation, and multi-signal oracle verification for closed-loop autonomous driving testing in CARLA." />
+  <meta name="description" content="ObstaTest: Validated image-to-3D OOD obstacle synthesis, surface-gap placement, and multi-signal oracle verification for closed-loop autonomous driving testing in CARLA." />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -29,13 +29,12 @@
       <div class="venue-pill">Under Double-Blind Review &middot; ISSTA / PACMSE 2026</div>
       <h1>Beyond the Asset Library: Generating Out-of-Distribution Obstacles for Closed-Loop Autonomous Driving Testing</h1>
       <p class="subtitle">
-        A validity-aware workflow converting real road-hazard photographs into simulation-ready 3D CARLA assets, calibrated test scenarios, and trustworthy multi-signal failure verdicts.
+        From 2D hazard photos to validated 3D CARLA obstacles and paired closed-loop ADS testing.
       </p>
 
       <!-- Double-blind safe author block; uncomment real names after acceptance -->
       <div class="authors">
         Anonymous Authors
-        <span class="affil">Anonymized for Double-Blind Peer Review</span>
         <!-- Post-acceptance template:
         Author One<sup>1</sup>, Author Two<sup>1</sup>, ...
         <span class="affil"><sup>1</sup>Affiliation Name</span>
@@ -43,37 +42,37 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#overview">Paper Overview</a>
-        <a class="btn btn-teal" href="#demos">Watch CARLA Demos</a>
-        <a class="btn" href="#method">3-Stage Pipeline</a>
-        <a class="btn" href="#results">Empirical Findings</a>
-        <a class="btn" href="#bibtex">Cite / BibTeX</a>
+        <a class="btn btn-primary" href="#overview">Overview</a>
+        <a class="btn btn-teal" href="#demos">CARLA Demos</a>
+        <a class="btn" href="#method">Pipeline</a>
+        <a class="btn" href="#results">Results</a>
+        <a class="btn" href="#bibtex">BibTeX</a>
       </div>
 
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-val">31 / 34</div>
-          <div class="kpi-label">Integrated CARLA assets across 7 OOD categories</div>
+          <div class="kpi-label">CARLA Assets (7 Classes)</div>
         </div>
         <div class="kpi-card accent">
           <div class="kpi-val">94.2%</div>
-          <div class="kpi-label">Pre-flight Valid Scenario Yield (146 / 155 candidates)</div>
+          <div class="kpi-label">Pre-Flight VSY (146/155)</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">4.41 &plusmn; 0.48</div>
-          <div class="kpi-label">Blinded realism score (&alpha; = 0.81, vs. B2: 4.33)</div>
+          <div class="kpi-label">Blinded Realism (&alpha; = 0.81)</div>
         </div>
         <div class="kpi-card accent">
           <div class="kpi-val">+18.9 pp</div>
-          <div class="kpi-label">Net failure gain vs. geometry-matched native assets</div>
+          <div class="kpi-label">Net Gain vs. Native</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">35.3 vs. 19.4</div>
-          <div class="kpi-label">Valid failures per 100 candidates (vs. direct import)</div>
+          <div class="kpi-label">Valid Failures / 100</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-val">6 ADSs</div>
-          <div class="kpi-label">TCP, UniAD, SimLingo, TFv3, TF++, PlanT 2.0</div>
+          <div class="kpi-label">Closed-Loop Models</div>
         </div>
       </div>
     </div>
@@ -84,17 +83,17 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Motivation &amp; Problem</div>
-        <h2>Why Image-to-3D Obstacles Alone Are Not Valid Closed-Loop Tests</h2>
+        <h2>Why Image-to-3D Obstacles Require Closed-Loop Validation</h2>
         <p>
-          Existing closed-loop autonomous driving benchmarks test fixed, manually curated obstacle inventories, leaving long-tail road debris under-tested. Yet naively importing generated 3D meshes produces geometric tears, biased reaction distances, and deceptive simulator collision callbacks.
+          Importing raw image-to-3D meshes into CARLA often causes distorted geometry, biased reaction distances, and deceptive simulator collision callbacks.
         </p>
       </div>
 
       <div class="two-col">
         <div class="figure-box">
-          <img src="assets/images/fig1_motivating.png" class="zoomable" alt="Motivating example showing image-derived 3D mattress, RGB/LiDAR observability, and oracle ambiguity during closed-loop traversal." />
+          <img src="assets/images/fig1_motivating.png" class="zoomable" alt="Motivating example showing image-derived 3D mattress, RGB/LiDAR observability, and oracle ambiguity." />
           <div class="figure-cap">
-            <strong>Figure 1 (Motivating Example).</strong> (a) An image-derived 3D mattress placed in CARLA Town02; (b) clear observability in the front RGB camera and real LiDAR BEV point cloud (cyan cluster); and (c) ego traversal overlapping the horizontal AABB without triggering a simulator collision event, requiring physical colliders, solvability validation, and multi-signal oracle verification.
+            <strong>Figure 1.</strong> (a) Image-derived 3D mattress in CARLA Town02; (b) clear RGB &amp; LiDAR BEV returns; (c) ego overlap without collision callback, motivating multi-signal verification.
           </div>
         </div>
 
@@ -107,11 +106,11 @@
           <div class="video-body">
             <div class="tag-row">
               <span class="tag amber">Motivating Case</span>
-              <span class="tag">Low-Profile Hazard</span>
+              <span class="tag">Low-Profile</span>
             </div>
-            <h3>Closed-Loop CARLA Traversal: Mattress (RQ1-386BC207)</h3>
+            <h3>CARLA Traversal: Mattress (RQ1-386BC207)</h3>
             <p>
-              Real closed-loop CARLA recording illustrating a low-profile mattress placed ahead of the ego lane. Across five sensor-based ADSs, mattresses triggered a <strong>53.7%</strong> mean reproducible failure rate (vs. <strong>2.7%</strong> for privileged PlanT 2.0), demonstrating solvability alongside severe perception gaps.
+              Low-profile mattress in Town02 &mdash; <strong>53.7%</strong> mean RFR across 5 sensor ADSs vs. <strong>2.7%</strong> for PlanT 2.0.
             </p>
           </div>
         </div>
@@ -126,54 +125,54 @@
         <div class="sec-kicker">Methodology</div>
         <h2>The Three-Stage ObstaTest Pipeline</h2>
         <p>
-          ObstaTest upgrades image-to-3D obstacle generation into a reproducible, causal software testing framework with bounded geometric screening, surface-gap placement, and multi-signal failure attribution.
+          Combining geometric screening, surface-gap calibration, and multi-signal failure attribution.
         </p>
       </div>
 
       <div class="figure-box">
-        <img src="assets/images/fig2_framework.png" class="zoomable" alt="Overview of the three-stage ObstaTest pipeline with real CARLA RGB, Depth, and LiDAR validation checks." />
+        <img src="assets/images/fig2_framework.png" class="zoomable" alt="Overview of the three-stage ObstaTest pipeline with real CARLA RGB, Depth, and LiDAR validation." />
         <div class="figure-cap">
-          <strong>Figure 2 (Framework Overview).</strong> Click image to zoom. Stage 1 screens reconstructed meshes before texturing and builds convex collision hulls; Stage 2 calibrates route-projected surface gaps and enforces a 6-part pre-flight gate; Stage 3 conducts clean/reference/generated paired testing and multi-signal oracle attribution.
+          <strong>Figure 2.</strong> Click to zoom: Stage 1 asset screening, Stage 2 surface-gap &amp; 6-part pre-flight gate, and Stage 3 paired closed-loop oracle.
         </div>
       </div>
 
       <div class="stage-grid">
         <div class="stage-card">
           <span class="stage-badge">Stage 1</span>
-          <h3>Image-Driven Asset Generation &amp; Screening</h3>
+          <h3>Asset Generation &amp; Screening</h3>
           <ul>
-            <li>Multi-seed single-image 3D reconstruction via Hunyuan3D-2.1 across 7 hazard categories.</li>
-            <li><strong>Pre-texture geometry screening</strong> rejects 21.6% (16/74) flattened, fragmented, or torn meshes before import.</li>
-            <li>Real-world scale calibration, ground-contact alignment, and <strong>CoACD convex collision hulls</strong> (31/32 integrated, 96.9%).</li>
+            <li>Image-to-3D synthesis via Hunyuan3D-2.1 (7 hazard categories).</li>
+            <li>Pre-texture screening filters 21.6% (16/74) malformed meshes.</li>
+            <li>Scale calibration + CoACD convex colliders (31/32 integrated).</li>
           </ul>
         </div>
 
         <div class="stage-card s2">
           <span class="stage-badge">Stage 2</span>
-          <h3>Surface-Gap Placement &amp; 6-Part Pre-Flight Gate</h3>
+          <h3>Placement &amp; 6-Part Pre-Flight Gate</h3>
           <ul>
-            <li>Route-projected <strong>surface-gap control</strong> (<i>d</i><sub>gap</sub> = 25 &plusmn; 0.5 m) aligns the nearest obstacle boundary even on curved segments.</li>
-            <li>Bounded local repair resolves minor curb or lane-occupancy encroachments (achieving <strong>94.2% VSY</strong>).</li>
-            <li>6-part validation checks gap, RGB frustum visibility, <strong>depth-frame synchronization</strong>, LiDAR returns, pose stability, and a scripted stopping proof.</li>
+            <li>Route-projected surface gap (<i>d</i><sub>gap</sub> = 25 &plusmn; 0.5 m).</li>
+            <li>Bounded local repair for curb/lane clearance (<strong>94.2% VSY</strong>).</li>
+            <li>Gap, RGB, depth sync, LiDAR, pose stability &amp; scripted-stop checks.</li>
           </ul>
         </div>
 
         <div class="stage-card s3">
           <span class="stage-badge">Stage 3</span>
-          <h3>Paired Closed-Loop Testing &amp; Oracle</h3>
+          <h3>Paired Testing &amp; Oracle</h3>
           <ul>
-            <li><strong>Geometry- &amp; context-matched controls</strong> isolate obstacle novelty from road layout and coarse obstacle dimensions.</li>
-            <li><strong>Multi-signal oracle</strong> fuses simulator collision IDs, horizontal AABB overlap, and trajectory clearance/stagnation (reducing inconclusive rates from 9.5% to 2.3%).</li>
-            <li>Majority vote across 3 shared seeds yields deterministic reproducible failure verdicts (&ge; 2/3 runs).</li>
+            <li>Geometry- &amp; context-matched controls isolate obstacle novelty.</li>
+            <li>Multi-signal oracle cuts inconclusive verdicts (9.5% &rarr; 2.3%).</li>
+            <li>3-seed majority voting yields reproducible failure verdicts (&ge; 2/3).</li>
           </ul>
         </div>
       </div>
 
-      <div class="two-col" style="margin-top: 26px;">
+      <div class="two-col" style="margin-top: 24px;">
         <div class="figure-box">
-          <img src="assets/images/fig3_surface_gap.png" class="zoomable" alt="CARLA Town02 camera views and schematic comparison between center-based and surface-gap-controlled placement." />
+          <img src="assets/images/fig3_surface_gap.png" class="zoomable" alt="CARLA Town02 camera views and schematic comparison between center-based and surface-gap placement." />
           <div class="figure-cap">
-            <strong>Figure 3 (Placement Calibration).</strong> Representative CARLA Town02 RGB views (top) and overhead comparison (bottom): (a) fixed center-distance placement biases reaction distance by |&ell;<sub>1</sub> &minus; &ell;<sub>2</sub>|/2, whereas (b) surface-gap placement aligns the nearest obstacle boundary &ell;<sub>obs</sub><sup>near</sup>.
+            <strong>Figure 3.</strong> Surface-gap placement aligns the nearest boundary (&ell;<sub>obs</sub><sup>near</sup>), removing the |&ell;<sub>1</sub> &minus; &ell;<sub>2</sub>|/2 reaction bias.
           </div>
         </div>
 
@@ -186,11 +185,11 @@
           <div class="video-body">
             <div class="tag-row">
               <span class="tag teal">Stage 2 Gate</span>
-              <span class="tag">Depth Sync Check</span>
+              <span class="tag">Depth Sync</span>
             </div>
-            <h3>Pre-Flight Sensor &amp; Depth-Buffer Synchronization</h3>
+            <h3>Pre-Flight Depth-Buffer Sync (<i>v</i><sub>depth</sub>)</h3>
             <p>
-              Real CARLA depth-buffer approach stream used to verify temporal alignment between rendered geometry, depth observations, and simulation ticks (<i>v</i><sub>depth</sub>), catching unregistered surfaces before closed-loop execution.
+              Verifies synchronous depth-frame registration prior to closed-loop testing.
             </p>
           </div>
         </div>
@@ -203,9 +202,9 @@
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Closed-Loop CARLA Recordings</div>
-        <h2>Interactive Video Gallery of Generated OOD Scenarios</h2>
+        <h2>Interactive CARLA Scenario Gallery</h2>
         <p>
-          All recordings below are transcoded H.264 streams from our CARLA 0.9.15 experiments covering household furniture, open-frame hazards, low-profile debris, and pre-flight sensor synchronization.
+          Transcoded H.264 streams from our CARLA 0.9.15 evaluations across hazard categories.
         </p>
       </div>
 
@@ -229,7 +228,7 @@
               <span class="tag">53.7% Mean RFR</span>
             </div>
             <h3>Low-Profile Mattress (Town02)</h3>
-            <p>Flat horizontal profile reduces silhouette height in front RGB cameras and yields sparser vertical LiDAR rings.</p>
+            <p>Flat horizontal profile reduces camera silhouette and vertical LiDAR hits.</p>
           </div>
         </article>
 
@@ -245,7 +244,7 @@
               <span class="tag teal">96.0% VSY</span>
             </div>
             <h3>Grounded Sofa Hazard (Town02)</h3>
-            <p>Bulky continuous-surface hazard verified with grounded CoACD colliders and strong multimodal LiDAR/RGB returns.</p>
+            <p>Bulky sofa with grounded CoACD colliders and strong RGB/LiDAR returns.</p>
           </div>
         </article>
 
@@ -261,7 +260,7 @@
               <span class="tag">43.3% Mean RFR</span>
             </div>
             <h3>Swivel Office Chair (Town02)</h3>
-            <p>Narrow wheelbase with slender pedestal geometry presents a cluttered yet out-of-distribution indoor silhouette on asphalt.</p>
+            <p>Narrow wheelbase with slender pedestal geometry on open asphalt.</p>
           </div>
         </article>
 
@@ -277,7 +276,7 @@
               <span class="tag">51.1% Mean RFR</span>
             </div>
             <h3>Open-Frame Shopping Cart (Town02)</h3>
-            <p>Thin wire-frame basket topology frequently weakens LiDAR beam interception and background contrast against pavement.</p>
+            <p>Thin wire-frame basket topology weakens LiDAR return density.</p>
           </div>
         </article>
 
@@ -293,7 +292,7 @@
               <span class="tag">Town01 Route</span>
             </div>
             <h3>Roadside Sofa Scenario (Town01)</h3>
-            <p>Tree-lined Town01 segment testing cross-town visual generalization with context-matched seed replay.</p>
+            <p>Tree-lined Town01 segment under context-matched seed replay.</p>
           </div>
         </article>
 
@@ -305,11 +304,11 @@
           </div>
           <div class="video-body">
             <div class="tag-row">
-              <span class="tag amber">Low-Profile / Irregular</span>
+              <span class="tag amber">Low-Profile</span>
               <span class="tag">Town02 Approach</span>
             </div>
             <h3>Irregular Grounded Road Debris</h3>
-            <p>Non-standard posture reconstructed from a 2D photograph, validated through pose-stability and scripted-stop checks.</p>
+            <p>Reconstructed hazard posture verified by pose-stability and braking checks.</p>
           </div>
         </article>
 
@@ -325,7 +324,7 @@
               <span class="tag">Pre-Flight Check</span>
             </div>
             <h3>CARLA Depth-Buffer Synchronization</h3>
-            <p>Continuous synchronous depth-map stream verifying obstacle surface registration across approach frames.</p>
+            <p>Synchronous depth stream confirming clean surface registration.</p>
           </div>
         </article>
       </div>
@@ -339,7 +338,7 @@
         <div class="sec-kicker">Empirical Evaluation</div>
         <h2>Key Results Across RQ1&ndash;RQ4</h2>
         <p>
-          Experiments evaluate 31 integrated ObstaTest obstacles (146 valid scenarios across 5 routes) against clean routes (B0), CARLA native obstacles (B1), ready-made 3D repositories (B2), and Fail2Drive physical/visual baselines (B3-A/B3-B).
+          31 integrated ObstaTest obstacles (146 valid scenarios) vs. B0 (clean), B1 (native), B2 (3D repo), and B3 (Fail2Drive).
         </p>
       </div>
 
@@ -374,7 +373,7 @@
           </table>
         </div>
         <p class="table-note">
-          Across 74 generation attempts for 34 target images, pre-texture geometry screening accepted 58 (78.4%), producing 31 integrated CARLA assets (96.9% integration) and 146/155 valid scenarios (94.2% VSY). Inter-rater agreement: Krippendorff's &alpha; = 0.81.
+          31 integrated CARLA assets from 34 target images (96.9% integration, 94.2% VSY, Krippendorff's &alpha; = 0.81).
         </p>
       </div>
 
@@ -403,7 +402,7 @@
           </table>
         </div>
         <p class="table-note">
-          Reproducible failure rates (RFR) under ObstaTest: TCP 63.7%, UniAD 54.8%, SimLingo 47.3%, TransFuser v3 34.9%, TF++ 30.1%, and privileged PlanT 2.0 2.7% (confirming scenario solvability). All gains remain significant after Holm correction (*** p &lt; 0.001, ** p &lt; 0.01).
+          RFRs: TCP 63.7%, UniAD 54.8%, SimLingo 47.3%, TransFuser v3 34.9%, TF++ 30.1%, PlanT 2.0 2.7% (*** p &lt; 0.001, ** p &lt; 0.01 after Holm correction).
         </p>
       </div>
 
@@ -432,7 +431,7 @@
           </table>
         </div>
         <p class="table-note">
-          Manual audit shows 90.7% (49/54) agreement on oracle-disputed traces and 98.3% (59/60) on consistent traces. Across architectures, sensor-based ADSs showed highest mean RFR on fallen bicycles (57.8%), mattresses (53.7%), and shopping carts (51.1%), while camera-only ADSs delayed braking until 11.4&ndash;14.8 m from the 25.0 m gap (vs. 17.6&ndash;18.9 m for fusion and 22.4 m for PlanT 2.0).
+          Highest mean RFRs: fallen bicycles (57.8%), mattresses (53.7%), shopping carts (51.1%). Camera-only ADSs brake at 11.4&ndash;14.8 m vs. 17.6&ndash;18.9 m (fusion) and 22.4 m (PlanT 2.0).
         </p>
       </div>
     </div>
@@ -444,7 +443,6 @@
       <div class="sec-head">
         <div class="sec-kicker">Citation</div>
         <h2>BibTeX</h2>
-        <p>Anonymized BibTeX entry for review; full venue metadata will be updated upon publication.</p>
       </div>
 
       <div class="bib-box">
@@ -462,7 +460,7 @@
 
   <footer>
     <div class="container">
-      ObstaTest Project Page &middot; Built for Closed-Loop Autonomous Driving Testing Research in CARLA 0.9.15
+      ObstaTest Project Page &middot; CARLA 0.9.15 Closed-Loop ADS Testing
     </div>
   </footer>
 

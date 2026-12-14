@@ -82,7 +82,7 @@ body {
 .hero {
   background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
   border-bottom: 1px solid var(--border);
-  padding: 56px 0 44px;
+  padding: 44px 0 38px;
   text-align: center;
 }
 .venue-pill {
@@ -192,7 +192,7 @@ body {
 }
 
 /* Sections */
-section { padding: 54px 0; }
+section { padding: 44px 0; }
 section.alt {
   background: #ffffff;
   border-top: 1px solid var(--border);
