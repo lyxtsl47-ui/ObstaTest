@@ -227,13 +227,29 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter CARLA Demo Videos">
-        <button class="filter-btn active" data-filter="all">All Scenarios (8)</button>
+        <button class="filter-btn active" data-filter="all">All Scenarios (9)</button>
         <button class="filter-btn" data-filter="furniture">Furniture &amp; Bulky</button>
         <button class="filter-btn" data-filter="open-low">Open-Frame &amp; Low-Profile</button>
         <button class="filter-btn" data-filter="oracle">Validation &amp; Depth</button>
       </div>
 
       <div class="video-grid">
+        <article class="video-card wide" data-category="furniture oracle">
+          <div class="video-wrap">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_paired_b1_vs_obstatest.png">
+              <source src="assets/videos/paired_b1_vs_obstatest.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="tag-row">
+              <span class="tag teal">Paired B1 vs. ObstaTest</span>
+              <span class="tag amber">Stops vs. Collision</span>
+              <span class="tag">TransFuser v3</span>
+            </div>
+            <h3>Paired Controlled Substitution: B1 Container (Stops) vs. ObstaTest Sofa (Collision)</h3>
+            <p>Side-by-side replay on route P5-R03 (seed 3101): under CARLA native B1 container (left), TransFuser v3 brakes to 0.00 m/s without collision (1.08 m clearance), whereas under ObstaTest sofa C1-A01 (right), it collides head-on at 3.95 m/s.</p>
+          </div>
+        </article>
         <article class="video-card" data-category="open-low oracle">
           <div class="video-wrap">
             <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_mattress.png">

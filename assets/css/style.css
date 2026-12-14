@@ -381,6 +381,16 @@ section.alt {
   object-fit: cover;
   display: block;
 }
+.video-card.wide {
+  grid-column: 1 / -1;
+}
+.video-card.wide .video-wrap {
+  aspect-ratio: 8 / 3;
+  background: #000000;
+}
+.video-card.wide .video-wrap video {
+  object-fit: contain;
+}
 .video-body { padding: 14px 16px 16px; }
 .tag-row {
   display: flex;
