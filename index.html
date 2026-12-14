@@ -27,7 +27,6 @@
   <!-- Hero -->
   <section id="top" class="hero">
     <div class="container">
-      <div class="venue-pill">Under Double-Blind Review &middot; 2026</div>
       <h1>Beyond the Asset Library: Generating Out-of-Distribution Obstacles for Closed-Loop Autonomous Driving Testing</h1>
       <p class="subtitle">
         From 2D hazard photos to validated 3D CARLA obstacles and paired closed-loop ADS testing.
@@ -47,34 +46,35 @@
         <a class="btn btn-teal" href="#demos">CARLA Demos</a>
         <a class="btn" href="#method">Pipeline</a>
         <a class="btn" href="#results">Results</a>
-        <a class="btn" href="#code">Code</a>
         <a class="btn" href="#bibtex">BibTeX</a>
+        <a class="btn btn-code" href="#code">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Code
+          <span class="code-pill">Soon</span>
+        </a>
       </div>
 
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-val">31 / 34</div>
-          <div class="kpi-label">CARLA Assets (7 Classes)</div>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-tag">Abstract</div>
+          <p>
+            Simulation-based testing of autonomous driving systems (ADSs) extensively mutates trajectories and weather, yet tested obstacles remain constrained by each simulator's fixed asset library. Although image-to-3D generation can synthesize novel hazards from 2D photographs, naively importing raw meshes risks malformed physics, unsolvable setups, and silent contact misses. We introduce <strong>ObstaTest</strong>, a validity-aware workflow automating pre-texture geometric screening, scale calibration, convex collider construction, surface-gap placement with local repair, six-part pre-flight gating, and multi-signal oracle verification paired with geometry-matched controls. Across six ADSs, ObstaTest attains 4.41/5 blinded realism, lifts valid scenario yield to 94.2% (+25.8 pp), doubles valid failure discovery efficiency (19.4 &rarr; 35.3 per 100 candidates), and exposes 30.1%&ndash;63.7% reproducible failures on sensor-based ADSs (+18.9 pp net gain vs. geometry-matched native assets) while remaining solvable for PlanT 2.0 (2.7%).
+          </p>
         </div>
-        <div class="kpi-card accent">
-          <div class="kpi-val">94.2%</div>
-          <div class="kpi-label">Pre-Flight VSY (146/155)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">4.41 &plusmn; 0.48</div>
-          <div class="kpi-label">Blinded Realism (&alpha; = 0.81)</div>
-        </div>
-        <div class="kpi-card accent">
-          <div class="kpi-val">+18.9 pp</div>
-          <div class="kpi-label">Net Gain vs. Native</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">35.3 vs. 19.4</div>
-          <div class="kpi-label">Valid Failures / 100</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">6 ADSs</div>
-          <div class="kpi-label">Closed-Loop Models</div>
+
+        <div class="summary-card accent">
+          <div class="summary-tag">Key Contributions</div>
+          <ul class="contrib-list">
+            <li>
+              <strong>Asset-space test generation:</strong> Formalizes the asset-space bottleneck and introduces ObstaTest to convert 2D hazard photographs into geometry-screened, collider-equipped 3D CARLA test assets.
+            </li>
+            <li>
+              <strong>Validity-aware construction &amp; oracle:</strong> Combines route-aware surface-gap placement, local repair, a six-part pre-flight gate, and multi-signal contact verification to eliminate unsolvable setups and silent contact misses.
+            </li>
+            <li>
+              <strong>Controlled differential evaluation:</strong> Isolates obstacle novelty across six ADSs and four baseline families via geometry-matched pairing, component ablations, and failure characterization across categories, gaps, and architectures.
+            </li>
+          </ul>
         </div>
       </div>
     </div>

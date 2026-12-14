@@ -162,34 +162,64 @@ body {
   color: #ffffff;
   border-color: var(--teal);
 }
+.btn-code {
+  background: #1e293b;
+  color: #ffffff;
+  border-color: #1e293b;
+}
+.btn-code:hover { background: #0f172a; }
+.code-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.2);
+  color: #fcd34d;
+}
 
-/* KPI Strip */
-.kpi-grid {
+/* Abstract & Key Contributions Summary */
+.summary-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 18px;
   text-align: left;
 }
-.kpi-card {
+.summary-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 14px 12px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+  border-top: 3px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
 }
-.kpi-val {
-  font-size: 1.32rem;
+.summary-card.accent { border-top-color: var(--teal); }
+.summary-tag {
+  font-size: 0.76rem;
   font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
   color: var(--navy);
-  line-height: 1.15;
+  margin-bottom: 10px;
 }
-.kpi-card.accent .kpi-val { color: var(--teal); }
-.kpi-label {
-  font-size: 0.78rem;
+.summary-card.accent .summary-tag { color: var(--teal); }
+.summary-card p {
+  margin: 0;
+  font-size: 0.91rem;
   color: var(--muted);
-  margin-top: 4px;
-  line-height: 1.3;
+  line-height: 1.6;
 }
+.contrib-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+.contrib-list li { margin-bottom: 9px; }
+.contrib-list li:last-child { margin-bottom: 0; }
+.contrib-list strong { color: var(--navy-dark); }
 
 /* Sections */
 section { padding: 44px 0; }
@@ -492,10 +522,8 @@ footer {
 }
 
 @media (max-width: 980px) {
-  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .two-col, .stage-grid, .video-grid { grid-template-columns: 1fr; }
+  .summary-grid, .two-col, .stage-grid, .video-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 600px) {
-  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nav-links { display: none; }
 }
