@@ -21,21 +21,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // 2. Results RQ Tabs
-  const tabBtns = document.querySelectorAll(".tab-btn");
-  const tabPanels = document.querySelectorAll(".tab-panel");
-
-  tabBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      tabBtns.forEach((b) => b.classList.remove("active"));
-      tabPanels.forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      const panel = document.getElementById(btn.dataset.tab);
-      if (panel) panel.classList.add("active");
-    });
-  });
-
-  // 3. Lightbox for high-res paper figures
+  // 2. Lightbox for high-res supplementary figures
   const lightbox = document.getElementById("lightbox");
   const lightboxImg = document.getElementById("lightbox-img");
   document.querySelectorAll(".zoomable").forEach((img) => {
