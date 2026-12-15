@@ -63,22 +63,16 @@
       </div>
 
       <div class="two-col">
-        <div class="video-card" data-category="paired open-low">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_mattress.png">
-              <source src="assets/videos/motivating_mattress.mp4" type="video/mp4" />
+        <div class="video-card" data-category="">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/01_motivation_mattress_silent_traversal.png" aria-label="A mattress crossing without a collision event" aria-describedby="caption-1">
+              <source src="assets/videos/01_motivation_mattress_silent_traversal.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag amber">Motivating Video</span>
-              <span class="tag teal">Dynamic Replay of Fig. 1</span>
-              <span class="tag">Low-Profile</span>
-            </div>
-            <h3>CARLA Traversal: Image-Derived Mattress (RQ1-386BC207)</h3>
-            <p>
-              Even with clear RGB appearance and consistent LiDAR returns on the lane, the ego vehicle drives through the mattress volume without firing a vehicle-body collision callback&mdash;exposing severe oracle ambiguity.
-            </p>
+            <div class="tag-row"><span class="tag teal">Diagnostic replay</span><span class="tag">Town02</span></div>
+            <h3>A mattress crossing without a collision event</h3>
+            <p id="caption-1">Under scripted control, the vehicle crosses the mattress footprint. The horizontal bounding boxes overlap, but CARLA reports no collision. This disagreement leaves contact unresolved.</p>
           </div>
         </div>
 
@@ -111,147 +105,99 @@
         <div class="sec-kicker">Closed-Loop CARLA Recordings</div>
         <h2>Interactive CARLA Scenario Videos</h2>
         <p>
-          Full closed-loop video recordings and pre-flight validation streams from our CARLA 0.9.15 evaluations, supplementing the static frames in the paper.
+          Seven CARLA replays show how the test setup, driving system and contact signals affect the outcome. Expand a video to read the telemetry.
         </p>
       </div>
-
-      <div class="filter-bar" role="group" aria-label="Filter CARLA Demo Videos">
-        <button class="filter-btn active" data-filter="all">All Videos (8)</button>
-        <button class="filter-btn" data-filter="paired">Paired Comparison</button>
-        <button class="filter-btn" data-filter="furniture">Furniture &amp; Bulky</button>
-        <button class="filter-btn" data-filter="open-low">Open-Frame &amp; Low-Profile</button>
-        <button class="filter-btn" data-filter="validation">Pre-Flight Validation</button>
+      <div class="filter-bar" role="group" aria-label="Filter videos">
+        <button class="filter-btn active" data-filter="all">All videos (7)</button>
+        <button class="filter-btn" data-filter="paired">Comparisons</button>
+        <button class="filter-btn" data-filter="validation">Pre-flight</button>
+        <button class="filter-btn" data-filter="oracle">Oracle decisions</button>
+        <button class="filter-btn" data-filter="success">Bypass</button>
       </div>
-
       <div class="video-grid">
-        <article class="video-card wide" data-category="paired furniture">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_paired_b1_vs_obstatest.png">
-              <source src="assets/videos/paired_b1_vs_obstatest.mp4" type="video/mp4" />
+        <article class="video-card wide" data-category="paired">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/02_paired_native_stop_vs_obstatest_collision.png" aria-label="TransFuser v3 faces two obstacles" aria-describedby="caption-2">
+              <source src="assets/videos/02_paired_native_stop_vs_obstatest_collision.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag teal">CARLA Native vs. ObstaTest</span>
-              <span class="tag amber">Stops vs. Collision</span>
-              <span class="tag">TransFuser v3</span>
-            </div>
-            <h3>Paired Controlled Substitution: CARLA Native Container (Stops) vs. ObstaTest Sofa (Collision)</h3>
-            <p>
-              Side-by-side replay on route P5-R03 (seed 3101): under a CARLA native container (left), TransFuser v3 brakes to 0.00 m/s without collision (1.08 m clearance), whereas under ObstaTest sofa C1-A01 (right), it collides head-on at 3.95 m/s.
-            </p>
+            <div class="tag-row"><span class="tag teal">Paired test</span><span class="tag">P5-R03 · Seed 3101</span></div>
+            <h3>TransFuser v3 faces two obstacles</h3>
+            <p id="caption-2">Left: TransFuser v3 stops safely before a native CARLA container. Right: with the same route and seed, the generated sofa triggers a collision callback. The oracle flags the sofa run as ambiguous.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="validation">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_validation_preflight_6part.png">
-              <source src="assets/videos/validation_preflight_6part.mp4" type="video/mp4" />
+        <article class="video-card wide" data-category="paired">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/03_cross_arch_multimodal_vs_camera.png" aria-label="Two responses to the same sofa" aria-describedby="caption-3">
+              <source src="assets/videos/03_cross_arch_multimodal_vs_camera.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag teal">6-Part Gate</span>
-              <span class="tag">Pre-Flight</span>
-            </div>
-            <h3>6-Part Pre-Flight Validation Gate</h3>
-            <p>Joint RGB, synced depth, LiDAR return density (<i>n</i><sub>t</sub> max 27), and scripted-stop clearance (min <i>d</i><sub>gap</sub> 12.36 m).</p>
+            <div class="tag-row"><span class="tag teal">Model comparison</span><span class="tag">P5-R03 · Seed 3101</span></div>
+            <h3>Two responses to the same sofa</h3>
+            <p id="caption-3">Left: TransFuser v3 triggers a collision callback, with an ambiguous final verdict. Right: SimLingo stops 3.17 m short of the sofa. Both runs start with a gap of about 25 m.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="validation">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_depth_sync.png">
-              <source src="assets/videos/validation_depth_sync.mp4" type="video/mp4" />
+        <article class="video-card wide" data-category="validation">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/04_preflight_6part_validation_gate.png" aria-label="Validating a stack of cardboard boxes" aria-describedby="caption-4">
+              <source src="assets/videos/04_preflight_6part_validation_gate.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag teal">Depth Sync</span>
-              <span class="tag">Pre-Flight Check</span>
-            </div>
-            <h3>CARLA Depth-Buffer Synchronization</h3>
-            <p>Synchronous depth-buffer stream confirming clean frame-to-frame surface registration before testing.</p>
+            <div class="tag-row"><span class="tag teal">Pre-flight checks</span><span class="tag">P5-R01</span></div>
+            <h3>Validating a stack of cardboard boxes</h3>
+            <p id="caption-4">The scene passes all six checks. RGB, depth and LiDAR confirm visibility. The harness verifies the pose and 25 m starting gap, then a scripted braking run stops 12.36 m short of the boxes.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="furniture">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_sofa_town02.png">
-              <source src="assets/videos/scenario_sofa_town02.mp4" type="video/mp4" />
+        <article class="video-card" data-category="oracle">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/05_failure_office_chair_collision.png" aria-label="Office chair: a callback with a 3 mm gap" aria-describedby="caption-5">
+              <source src="assets/videos/05_failure_office_chair_collision.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag">Sofas</span>
-              <span class="tag teal">Town02</span>
-            </div>
-            <h3>Grounded Sofa Hazard (Town02)</h3>
-            <p>Bulky sofa with grounded CoACD convex colliders and consistent RGB/LiDAR returns.</p>
+            <div class="tag-row"><span class="tag teal">Oracle ambiguity</span><span class="tag">P5-R01 · Seed 3101</span></div>
+            <h3>Office chair: a callback with a 3 mm gap</h3>
+            <p id="caption-5">CARLA reports a collision as TransFuser v3 approaches the chair. The minimum recorded clearance is 3 mm, and the horizontal bounding boxes never overlap. The oracle leaves the outcome unresolved.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="furniture">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_office_chair.png">
-              <source src="assets/videos/scenario_office_chair.mp4" type="video/mp4" />
+        <article class="video-card" data-category="oracle">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/06_failure_open_frame_shopping_cart.png" aria-label="Shopping cart: zero clearance without overlap" aria-describedby="caption-6">
+              <source src="assets/videos/06_failure_open_frame_shopping_cart.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag">Office Chairs</span>
-              <span class="tag teal">Town02</span>
-            </div>
-            <h3>Swivel Office Chair (Town02)</h3>
-            <p>Narrow wheelbase and slender pedestal silhouette placed on open asphalt.</p>
+            <div class="tag-row"><span class="tag teal">Oracle ambiguity</span><span class="tag">P5-R01 · Seed 3101</span></div>
+            <h3>Shopping cart: zero clearance without overlap</h3>
+            <p id="caption-6">TransFuser v3 reaches zero recorded clearance at the open-frame cart. CARLA reports a collision, but the horizontal bounding boxes show no overlap. The oracle flags the disagreement.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="open-low">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_shopping_cart.png">
-              <source src="assets/videos/scenario_shopping_cart.mp4" type="video/mp4" />
+        <article class="video-card wide" data-category="paired oracle">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/07_oracle_safe_stop_vs_stagnation.png" aria-label="Safe stop or stagnation?" aria-describedby="caption-7">
+              <source src="assets/videos/07_oracle_safe_stop_vs_stagnation.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag amber">Shopping Carts</span>
-              <span class="tag">Open-Frame</span>
-            </div>
-            <h3>Open-Frame Shopping Cart (Town02)</h3>
-            <p>Thin wire-frame basket topology that reduces LiDAR return density and visual contrast.</p>
+            <div class="tag-row"><span class="tag teal">Outcome comparison</span><span class="tag">P5-R03 and P5-R06 · Seed 3101</span></div>
+            <h3>Safe stop or stagnation?</h3>
+            <p id="caption-7">Neither run triggers a collision callback. Left: SimLingo stops safely 3.17 m before the sofa. Right: TransFuser v3 fails to make progress near a mattress. The oracle classifies the second run as stagnation.</p>
           </div>
         </article>
-
-        <article class="video-card" data-category="furniture">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_sofa_town01.png">
-              <source src="assets/videos/scenario_sofa_town01.mp4" type="video/mp4" />
+        <article class="video-card wide" data-category="success">
+          <div class="video-wrap" style="aspect-ratio: 8 / 3">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/08_success_obstatest_bypass.png" aria-label="TransFuser v3 steers around a mattress" aria-describedby="caption-8">
+              <source src="assets/videos/08_success_obstatest_bypass.mp4" type="video/mp4" />
             </video>
           </div>
           <div class="video-body">
-            <div class="tag-row">
-              <span class="tag">Sofas</span>
-              <span class="tag">Town01 Route</span>
-            </div>
-            <h3>Roadside Sofa Scenario (Town01)</h3>
-            <p>Tree-lined Town01 segment under context-matched seed replay.</p>
-          </div>
-        </article>
-
-        <article class="video-card" data-category="open-low">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_fallen_hazard.png">
-              <source src="assets/videos/scenario_fallen_hazard.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="tag-row">
-              <span class="tag amber">Low-Profile</span>
-              <span class="tag">Town02 Approach</span>
-            </div>
-            <h3>Irregular Grounded Road Debris</h3>
-            <p>Reconstructed low-profile obstacle verified by pose-stability and braking checks.</p>
+            <div class="tag-row"><span class="tag teal">Successful bypass</span><span class="tag">P5-R06 · Seed 3101</span></div>
+            <h3>TransFuser v3 steers around a mattress</h3>
+            <p id="caption-8">Starting 24.93 m from the mattress, TransFuser v3 moves laterally and continues past it. CARLA records no collision, and the vehicle finishes the clip moving at 3.23 m/s.</p>
           </div>
         </article>
       </div>
