@@ -77,7 +77,7 @@
             </div>
             <h3>CARLA Traversal: Image-Derived Mattress (RQ1-386BC207)</h3>
             <p>
-              Even with clear RGB appearance and dense LiDAR returns on the lane, the ego vehicle drives through the mattress volume without firing a vehicle-body collision callback&mdash;exposing severe oracle ambiguity.
+              Even with clear RGB appearance and consistent LiDAR returns on the lane, the ego vehicle drives through the mattress volume without firing a vehicle-body collision callback&mdash;exposing severe oracle ambiguity.
             </p>
           </div>
         </div>
@@ -95,9 +95,9 @@
           </div>
 
           <ul class="challenge-pills">
-            <li><strong>C1 (Visual-to-Physical Validity):</strong> Screening malformed reconstructions before texturing and calibrating convex colliders.</li>
-            <li><strong>C2 (Solvability &amp; Oracle Fidelity):</strong> Aligning longitudinal surface gaps and pairing collision callbacks with horizontal AABB overlap.</li>
-            <li><strong>C3 (Causal Attribution):</strong> Isolating obstacle novelty from geometric confounding via context- and geometry-matched controls.</li>
+            <li><strong>Visual-to-Physical Validity:</strong> Screening malformed reconstructions before texturing and calibrating convex colliders.</li>
+            <li><strong>Solvability &amp; Oracle Fidelity:</strong> Aligning longitudinal surface gaps and pairing collision callbacks with horizontal AABB overlap.</li>
+            <li><strong>Causal Attribution:</strong> Isolating obstacle novelty from geometric confounding via context- and geometry-matched controls.</li>
           </ul>
         </div>
       </div>
@@ -132,13 +132,13 @@
           </div>
           <div class="video-body">
             <div class="tag-row">
-              <span class="tag teal">Paired B1 vs. ObstaTest</span>
+              <span class="tag teal">CARLA Native vs. ObstaTest</span>
               <span class="tag amber">Stops vs. Collision</span>
               <span class="tag">TransFuser v3</span>
             </div>
-            <h3>Paired Controlled Substitution: B1 Container (Stops) vs. ObstaTest Sofa (Collision)</h3>
+            <h3>Paired Controlled Substitution: CARLA Native Container (Stops) vs. ObstaTest Sofa (Collision)</h3>
             <p>
-              Side-by-side replay on route P5-R03 (seed 3101): under CARLA native B1 container (left), TransFuser v3 brakes to 0.00 m/s without collision (1.08 m clearance), whereas under ObstaTest sofa C1-A01 (right), it collides head-on at 3.95 m/s.
+              Side-by-side replay on route P5-R03 (seed 3101): under a CARLA native container (left), TransFuser v3 brakes to 0.00 m/s without collision (1.08 m clearance), whereas under ObstaTest sofa C1-A01 (right), it collides head-on at 3.95 m/s.
             </p>
           </div>
         </article>
@@ -303,7 +303,7 @@
         <p>
           Anonymized Stage 1&ndash;3 pipeline scripts (<code>stage1_asset_gen/</code>, <code>stage2_carla_scenario/</code>, <code>stage3_closed_loop/</code>), CARLA route/asset configs, and baseline links (<code>baselines/BASELINES.md</code>) are released under <code>./code/</code>.
         </p>
-        <p style="margin-top: 12px;"><a class="btn btn-primary" href="https://anonymous.4open.science/r/ObstaTest-214A/code" target="_blank" rel="noopener">Browse Anonymized Code</a></p>
+        <p style="margin-top: 12px;"><a class="btn btn-primary" href="https://anonymous.4open.science/r/ObstaTest-214A/code/README.md" target="_blank" rel="noopener">Browse Anonymized Code</a></p>
       </div>
 
       <div class="stage-grid" style="margin-top: 18px;">
