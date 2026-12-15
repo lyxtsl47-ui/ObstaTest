@@ -1,80 +1,48 @@
-const el = id => document.getElementById(id);
-const clips = [...document.querySelectorAll('.clip')];
-const player = el('player');
-const number = i => String(i + 1).padStart(2, '0');
-let active = 0;
-let speed = 1;
+const cases = [...document.querySelectorAll('article')];
+const filters = [...document.querySelectorAll('[data-filter]')];
+const videos = cases.map(item => item.querySelector('video'));
 
-function select(i, play) {
-  const clip = clips[i];
-  active = i;
-  clips.forEach(c => c.setAttribute('aria-current', c === clip));
-  const {title, tag, meta} = clip.dataset;
-  if (i === 0) player.removeAttribute('poster');
-  else player.poster = clip.querySelector('img').src;
-  player.src = clip.href;
-  player.defaultPlaybackRate = player.playbackRate = speed;
-  el('count').textContent = number(i) + ' / 08';
-  el('context').textContent = tag + ' · ' + meta;
-  el('current').textContent = title;
-  el('explanation').textContent = clip.querySelector('[hidden]').textContent;
-  el('direct').href = clip.href;
-  if (play) {
-    history.replaceState(null, '', '#clip-' + number(i));
-    player.play().catch(() => {});
-  }
-  el('screen').scrollIntoView({block:'start'});
+function filter(key) {
+  filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.filter === key));
+  cases.forEach((item,i) => {
+    item.hidden = key !== 'all' && key !== item.dataset.group;
+    if (item.hidden) videos[i].pause();
+  });
 }
-clips.forEach((c,i) => c.onclick = e => {
-  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-  e.preventDefault();
-  select(i,true);
-  player.focus({preventScroll:true});
-});
-function step(delta) {
-  let i = active;
-  do { i = (i + delta + clips.length) % clips.length; } while (clips[i].hidden && i !== active);
-  select(i,true);
-}
-el('previous').onclick = () => step(-1);
-el('next').onclick = () => step(1);
-el('loop').onclick = e => {
-  player.loop = !player.loop;
-  e.currentTarget.setAttribute('aria-pressed',player.loop);
-};
-el('speed').onclick = () => {
-  player.playbackRate = speed === 1 ? 0.5 : speed === 0.5 ? 0.25 : 1;
-};
-player.onratechange = () => {
-  speed = player.playbackRate;
-  el('speed').textContent = speed + '×';
-  el('speed').setAttribute('aria-label','Playback speed ' + speed + 'x');
-};
-const filters = document.querySelectorAll('[data-filter]');
-filters.forEach(btn => btn.onclick = () => {
-  filters.forEach(b => b.setAttribute('aria-pressed', b === btn));
-  const key = btn.dataset.filter;
-  clips.forEach(c => c.hidden = key !== 'all' && !c.dataset.group.split(' ').includes(key));
-});
-function deepLink() {
-  const match = location.hash.match(/^#clip-0([1-8])$/);
-  if (match) {
-    el('demos').querySelector('[data-filter="all"]').click();
-    select(Number(match[1])-1,false);
-  }
-}
-window.addEventListener('hashchange',deepLink);
-deepLink();
-
-const box = el('lightbox');
-document.querySelectorAll('.zoomable').forEach(img => {
-  img.tabIndex = 0;
-  img.onclick = () => {
-    el('lightbox-img').src = img.src;
-    el('lightbox-img').alt = img.alt;
-    box.classList.add('open');
+filters.forEach(btn => btn.onclick = () => filter(btn.dataset.filter));
+cases.forEach((item,i) => {
+  const player = videos[i];
+  const speed = item.querySelector('.speed');
+  const loop = item.querySelector('.loop');
+  player.onplay = () => videos.forEach(other => {
+    if (player !== other) other.pause();
+  });
+  speed.onclick = () => {
+    const rate = player.playbackRate;
+    player.playbackRate = rate === 1 ? 0.5 : rate === 0.5 ? 0.25 : 1;
   };
-  img.onkeydown = e => { if (e.key === 'Enter') img.click(); };
+  player.onratechange = () => speed.textContent = player.playbackRate + '×';
+  loop.onclick = () => {
+    player.loop = !player.loop;
+    loop.setAttribute('aria-pressed',player.loop);
+  };
 });
-box.onclick = () => box.classList.remove('open');
-document.addEventListener('keydown', e => { if (e.key === 'Escape') box.click(); });
+function reveal() {
+  const selected = cases.find(item => '#' + item.id === location.hash);
+  if (selected) {
+    if (selected.hidden) filter('all');
+    selected.scrollIntoView();
+  }
+}
+window.addEventListener('hashchange',reveal);
+document.querySelector('.lead .action').onclick = () => filter('all');
+const modal = document.querySelector('dialog');
+const large = modal.querySelector('img');
+document.querySelectorAll('.zoom').forEach(link => link.onclick = e => {
+  if (e.ctrlKey || e.metaKey || !modal.showModal) return;
+  e.preventDefault();
+  large.src = link.href;
+  large.alt = link.querySelector('img').alt;
+  modal.showModal();
+});
+modal.onclick = () => modal.close();
