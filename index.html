@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ObstaTest | Supplementary CARLA Videos &amp; Asset Evidence</title>
   <meta name="description" content="Supplementary CARLA closed-loop recordings, motivating mattress traversal replay, asset screening and collider visualizations, and replication artifacts for ObstaTest." />
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=6ad3f8232a" />
 </head>
 <body>
 
@@ -30,14 +30,14 @@
       </header>
       <section id="demos" aria-label="CARLA video player">
         <div id="screen">
-          <video id="player" muted playsinline controls loop preload="metadata" poster="assets/images/01_motivation_mattress_silent_traversal.png" src="assets/videos/01_motivation_mattress_silent_traversal.mp4" aria-labelledby="current" aria-describedby="explanation"></video>
+          <video id="player" muted playsinline controls loop preload="metadata" src="assets/videos/01_motivation_mattress_silent_traversal.mp4?v=4b1ea775f5" aria-labelledby="current" aria-describedby="explanation"></video>
           <div class="controls">
             <button id="previous" aria-label="Previous video">←</button>
             <span id="count">01 / 08</span>
             <button id="next" aria-label="Next video">→</button>
             <button id="speed" title="Change playback speed" aria-label="Playback speed 1x">1×</button>
             <button id="loop" aria-pressed="true">Loop</button>
-            <a id="direct" href="assets/videos/01_motivation_mattress_silent_traversal.mp4" target="_blank" rel="noopener">Open MP4 ↗</a>
+            <a id="direct" href="assets/videos/01_motivation_mattress_silent_traversal.mp4?v=4b1ea775f5" target="_blank" rel="noopener">Open MP4 ↗</a>
           </div>
           <div class="notes" aria-live="polite">
             <div><div class="eyebrow" id="context">Diagnostic replay · Town02</div>
@@ -56,8 +56,8 @@
           </div>
         </div>
         <div class="clips">
-        <a class="clip" data-group="oracle" href="assets/videos/01_motivation_mattress_silent_traversal.mp4" data-title="A mattress crossing without a collision event" data-meta="Town02" data-tag="Diagnostic replay" aria-current="true">
-          <span class="still"><img src="assets/images/01_motivation_mattress_silent_traversal.png" alt=""><small>9.1 s</small></span>
+        <a class="clip" data-group="oracle" href="assets/videos/01_motivation_mattress_silent_traversal.mp4?v=4b1ea775f5" data-title="A mattress crossing without a collision event" data-meta="Town02" data-tag="Diagnostic replay" aria-current="true">
+          <span class="still"><img src="assets/images/01_motivation_mattress_silent_traversal.png" alt=""><small>9 s</small></span>
           <span class="name"><b>01</b>Silent traversal</span>
           <span class="kind">Diagnostic replay</span>
           <span hidden>Under scripted control, the vehicle crosses the mattress footprint. The horizontal bounding boxes overlap, but CARLA reports no collision. This disagreement leaves contact unresolved.</span>
@@ -225,6 +225,6 @@
     <img id="lightbox-img" src="" alt="" />
   </div>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=8c602a8271"></script>
 </body>
 </html>

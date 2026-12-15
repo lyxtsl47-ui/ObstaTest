@@ -10,7 +10,8 @@ function select(i, play) {
   active = i;
   clips.forEach(c => c.setAttribute('aria-current', c === clip));
   const {title, tag, meta} = clip.dataset;
-  player.poster = clip.querySelector('img').src;
+  if (i === 0) player.removeAttribute('poster');
+  else player.poster = clip.querySelector('img').src;
   player.src = clip.href;
   player.defaultPlaybackRate = player.playbackRate = speed;
   el('count').textContent = number(i) + ' / 08';
