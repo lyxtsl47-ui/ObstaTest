@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ObstaTest | Supplementary CARLA Videos &amp; Asset Evidence</title>
-  <meta name="description" content="Supplementary CARLA closed-loop recordings, asset screening and collider visualizations, and replication artifacts for ObstaTest." />
+  <meta name="description" content="Supplementary CARLA closed-loop recordings, motivating mattress traversal replay, asset screening and collider visualizations, and replication artifacts for ObstaTest." />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
@@ -14,6 +14,7 @@
     <div class="container topbar-inner">
       <a class="brand" href="#top"><span class="brand-dot"></span>ObstaTest</a>
       <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#motivation">Motivation</a>
         <a href="#demos">CARLA Videos</a>
         <a href="#evidence">Asset Evidence</a>
         <a href="#code">Code</a>
@@ -39,8 +40,9 @@
       </div>
 
       <div class="hero-actions">
+        <a class="btn btn-primary" href="#motivation">Motivation</a>
         <a class="btn btn-teal" href="#demos">CARLA Videos</a>
-        <a class="btn btn-primary" href="#evidence">Asset Evidence</a>
+        <a class="btn" href="#evidence">Asset Evidence</a>
         <a class="btn btn-code" href="#code">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           Code
@@ -50,8 +52,61 @@
     </div>
   </section>
 
+  <!-- Motivation & Core Research Question -->
+  <section id="motivation">
+    <div class="container">
+      <div class="sec-head">
+        <div class="sec-kicker">Motivation &amp; Core Research Question</div>
+        <h2>Why Static Meshes Are Not Enough: From Visual Plausibility to Closed-Loop Validity</h2>
+        <p>
+          Dynamic CARLA replay supplementing the paper's static Figure 1: clear sensor visibility can still hide silent contact misses.
+        </p>
+      </div>
+
+      <div class="two-col">
+        <div class="video-card" data-category="paired open-low">
+          <div class="video-wrap">
+            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_mattress.png">
+              <source src="assets/videos/motivating_mattress.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="video-body">
+            <div class="tag-row">
+              <span class="tag amber">Motivating Video</span>
+              <span class="tag teal">Dynamic Replay of Fig. 1</span>
+              <span class="tag">Low-Profile</span>
+            </div>
+            <h3>CARLA Traversal: Image-Derived Mattress (RQ1-386BC207)</h3>
+            <p>
+              Even with clear RGB appearance and dense LiDAR returns on the lane, the ego vehicle drives through the mattress volume without firing a vehicle-body collision callback&mdash;exposing severe oracle ambiguity.
+            </p>
+          </div>
+        </div>
+
+        <div class="motivation-card">
+          <p>
+            Existing simulation-based ADS testers mutate trajectories, traffic, and weather over fixed native asset libraries&mdash;leaving <strong>what obstacles appear</strong> strictly bounded (the <em>asset-space bottleneck</em>). However, naively importing raw image-to-3D meshes into closed-loop testing risks malformed physics, biased reaction distances, and silent contact misses.
+          </p>
+
+          <div class="rq-callout">
+            <div class="rq-label">Core Research Question</div>
+            <blockquote>
+              &ldquo;How can we systematically transform 2D images of road obstacles into valid closed-loop tests and reliably determine whether they expose additional ADS safety failures beyond existing simulator assets?&rdquo;
+            </blockquote>
+          </div>
+
+          <ul class="challenge-pills">
+            <li><strong>C1 (Visual-to-Physical Validity):</strong> Screening malformed reconstructions before texturing and calibrating convex colliders.</li>
+            <li><strong>C2 (Solvability &amp; Oracle Fidelity):</strong> Aligning longitudinal surface gaps and pairing collision callbacks with horizontal AABB overlap.</li>
+            <li><strong>C3 (Causal Attribution):</strong> Isolating obstacle novelty from geometric confounding via context- and geometry-matched controls.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Supplementary CARLA Closed-Loop Videos -->
-  <section id="demos">
+  <section id="demos" class="alt">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Closed-Loop CARLA Recordings</div>
@@ -62,8 +117,8 @@
       </div>
 
       <div class="filter-bar" role="group" aria-label="Filter CARLA Demo Videos">
-        <button class="filter-btn active" data-filter="all">All Videos (9)</button>
-        <button class="filter-btn" data-filter="paired">Paired &amp; Motivating</button>
+        <button class="filter-btn active" data-filter="all">All Videos (8)</button>
+        <button class="filter-btn" data-filter="paired">Paired Comparison</button>
         <button class="filter-btn" data-filter="furniture">Furniture &amp; Bulky</button>
         <button class="filter-btn" data-filter="open-low">Open-Frame &amp; Low-Profile</button>
         <button class="filter-btn" data-filter="validation">Pre-Flight Validation</button>
@@ -86,22 +141,6 @@
             <p>
               Side-by-side replay on route P5-R03 (seed 3101): under CARLA native B1 container (left), TransFuser v3 brakes to 0.00 m/s without collision (1.08 m clearance), whereas under ObstaTest sofa C1-A01 (right), it collides head-on at 3.95 m/s.
             </p>
-          </div>
-        </article>
-
-        <article class="video-card" data-category="paired open-low">
-          <div class="video-wrap">
-            <video controls muted loop playsinline preload="metadata" poster="assets/images/poster_mattress.png">
-              <source src="assets/videos/motivating_mattress.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="video-body">
-            <div class="tag-row">
-              <span class="tag amber">Motivating Case</span>
-              <span class="tag">Low-Profile</span>
-            </div>
-            <h3>Motivating Case: Low-Profile Mattress Traversal</h3>
-            <p>Dynamic replay of the paper's unrecorded mattress traversal (Town02, RQ1-386BC207) illustrating oracle overlap ambiguity.</p>
           </div>
         </article>
 
@@ -221,7 +260,7 @@
   </section>
 
   <!-- Supplementary Visual Evidence -->
-  <section id="evidence" class="alt">
+  <section id="evidence">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Supplementary Visual Evidence</div>
@@ -257,7 +296,7 @@
   </section>
 
   <!-- Code Release Placeholder -->
-  <section id="code">
+  <section id="code" class="alt">
     <div class="container">
       <div class="sec-head">
         <div class="sec-kicker">Code &amp; Artifacts</div>
