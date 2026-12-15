@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv*/
+third_party/carla/
+third_party/Hunyuan3D*/
+third_party/blender/
+data/
+*.pth
+*.ckpt
+*.pt
+*.safetensors
+*.mp4
+*.tar.gz
+.env

@@ -1,0 +1,11 @@
+{
+  "maps": [],
+  "props": [
+    {
+      "name": "P5_C1_I02_A01",
+      "source": "./Props/P5_C1_I02_A01/P5_C1_I02_A01.fbx",
+      "size": "medium",
+      "tag": "Static"
+    }
+  ]
+}

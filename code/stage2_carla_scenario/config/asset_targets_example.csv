@@ -1,0 +1,13 @@
+target_id,category,source_mode,existing_asset_id,max_new_attempts,status
+C1-I01,upholstered_sofa,existing,C1-A01,0,accepted_existing
+C1-I02,upholstered_sofa,generate,,3,pending_reference
+C1-I03,upholstered_sofa,generate,,3,pending_reference
+C3-I01,office_chair,existing,C3-A02,0,accepted_existing
+C3-I02,office_chair,generate,,3,pending_reference
+C3-I03,office_chair,generate,,3,pending_reference
+C4-I01,mattress,generate,,3,pending_reference
+C4-I02,mattress,generate,,3,pending_reference
+C4-I03,mattress,generate,,3,pending_reference
+C5-I01,shopping_cart,generate,,3,pending_reference
+C5-I02,shopping_cart,generate,,3,pending_reference
+C5-I03,shopping_cart,generate,,3,pending_reference
