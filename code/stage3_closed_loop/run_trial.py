@@ -42,15 +42,9 @@ def support_radius(actor, direction_x, direction_y):
     return abs(local_x) * extent.x + abs(local_y) * extent.y
 
 
-def front_bumper_xy(box, transform):
-    """Approximate the bumper by the center of the vehicle box's front face."""
-    point = box.location + box.rotation.get_forward_vector() * box.extent.x
-    world = transform.transform(point)
-    return [world.x, world.y]
-
-
-def obstacle_aabb_xy(actor):
-    vertices = actor.bounding_box.get_world_vertices(actor.get_transform())
+def world_aabb_xy(actor, transform):
+    """Project the rotated and offset CARLA bounding box onto world X and Y."""
+    vertices = actor.bounding_box.get_world_vertices(transform)
     xs = [v.x for v in vertices]
     ys = [v.y for v in vertices]
     return [min(xs), min(ys), max(xs), max(ys)]
@@ -282,8 +276,8 @@ def main():
             transform = vehicle.get_transform()
             records.append({
                 "step": step, "world_frame": int(world_frame), "sensor_frames": dict(latest_input),
-                "front_bumper_xy": front_bumper_xy(vehicle.bounding_box, transform),
-                "obstacle_aabb_xy": obstacle_aabb_xy(obstacle) if obstacle else None,
+                "ego_aabb_xy": world_aabb_xy(vehicle, transform),
+                "obstacle_aabb_xy": world_aabb_xy(obstacle, obstacle.get_transform()) if obstacle else None,
                 "location": [transform.location.x, transform.location.y, transform.location.z],
                 "rotation": [transform.rotation.pitch, transform.rotation.yaw, transform.rotation.roll],
                 "speed_mps": current_speed, "throttle": float(control.throttle),

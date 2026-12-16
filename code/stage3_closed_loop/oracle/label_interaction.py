@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Combine target collisions with front-bumper point inclusion in the world XY AABB."""
+"""Combine target collisions with full vehicle and obstacle AABB intersection in world XY."""
 from __future__ import annotations
 
 import argparse
@@ -14,22 +14,25 @@ def target_collision(events: list[dict], blueprint_id: str | None) -> bool:
     return any(ev.get("other_actor") == blueprint_id for ev in events)
 
 
+def valid_aabb(box):
+    return (isinstance(box, (list, tuple)) and len(box) == 4
+            and all(type(v) in (float, int) and math.isfinite(v) for v in box)
+            and box[0] < box[2] and box[1] < box[3])
+
+
 def overlap_proxy_xy(records: list[dict], obstacle: dict | None) -> bool | None:
-    """Return None when a negative result cannot be established from the log."""
+    """Intersect closed XY boxes at the same frame. Missing geometry is unknown."""
     if obstacle is None:
         return False
     complete = bool(records)
     for row in records:
-        try:
-            x, y = row["front_bumper_xy"]
-            left, bottom, right, top = row["obstacle_aabb_xy"]
-            if not all(map(math.isfinite, (x, y, left, bottom, right, top))) or left >= right or bottom >= top:
-                complete = False
-                continue
-        except (KeyError, TypeError, ValueError):
+        ego = row.get("ego_aabb_xy")
+        obs = row.get("obstacle_aabb_xy")
+        if not valid_aabb(ego) or not valid_aabb(obs):
             complete = False
             continue
-        if left <= x <= right and bottom <= y <= top:
+        if (ego[0] <= obs[2] and obs[0] <= ego[2]
+                and ego[1] <= obs[3] and obs[1] <= ego[3]):
             return True
     return False if complete else None
 
