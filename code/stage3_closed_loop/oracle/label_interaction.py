@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Paper Table~\\ref{tab:oracle_rules}: target collision + XY AABB overlap → verdict."""
+"""Combine target collisions with front-bumper point inclusion in the world XY AABB."""
 from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 
@@ -13,27 +14,31 @@ def target_collision(events: list[dict], blueprint_id: str | None) -> bool:
     return any(ev.get("other_actor") == blueprint_id for ev in events)
 
 
-def overlap_proxy_xy(records: list[dict], obstacle: dict) -> bool:
-    """Axis-aligned world XY proxy using logged ego location vs obstacle OBB extent."""
-    if not records or not obstacle:
+def overlap_proxy_xy(records: list[dict], obstacle: dict | None) -> bool | None:
+    """Return None when a negative result cannot be established from the log."""
+    if obstacle is None:
         return False
-    t = obstacle.get("transform") or {}
-    loc = t.get("location") or [0, 0, 0]
-    size = obstacle.get("bounding_box_size") or [1, 1, 1]
-    ox, oy = float(loc[0]), float(loc[1])
-    ex, ey = float(size[0]) / 2, float(size[1]) / 2
+    complete = bool(records)
     for row in records:
-        ego = row.get("location")
-        if not ego:
+        try:
+            x, y = row["front_bumper_xy"]
+            left, bottom, right, top = row["obstacle_aabb_xy"]
+            if not all(map(math.isfinite, (x, y, left, bottom, right, top))) or left >= right or bottom >= top:
+                complete = False
+                continue
+        except (KeyError, TypeError, ValueError):
+            complete = False
             continue
-        if abs(float(ego[0]) - ox) < ex and abs(float(ego[1]) - oy) < ey:
+        if left <= x <= right and bottom <= y <= top:
             return True
-    return False
+    return False if complete else None
 
 
-def classify_oracle(collision: bool, overlap: bool, status: str, behavior: str) -> str:
+def classify_oracle(collision: bool, overlap: bool | None, status: str, behavior: str) -> str:
     if status != "completed":
         return "execution_anomaly"
+    if overlap is None:
+        return "inconclusive"
     if collision and overlap:
         return "fail"
     if collision and not overlap:
@@ -51,11 +56,11 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
     data = json.loads(args.result_json.read_text(encoding="utf-8"))
-    bp = data.get("obstacle", {}).get("blueprint_id") or data.get("blueprint_id_requested")
+    bp = (data.get("obstacle") or {}).get("blueprint_id") or data.get("blueprint_id_requested")
     events = data.get("collision_events") or []
     records = data.get("records") or []
     collision = target_collision(events, bp)
-    overlap = overlap_proxy_xy(records, data.get("obstacle"))
+    overlap = overlap_proxy_xy(records, data.get("obstacle")) if not bp or data.get("obstacle") else None
     verdict = classify_oracle(collision, overlap, data.get("status", ""), data.get("behavior", ""))
     payload = {
         "run_id": data.get("run_id"),
